@@ -73,10 +73,10 @@ For every agent below, install only the groups and items the user approved: buil
    | theme | `omp/themes/*.json` | `~/.omp/agent/themes/` |
    | skills | each chosen `skills/<name>/` | `~/.omp/agent/skills/<name>/` |
 
-3. Build the payload in a temporary folder before writing anything. Never copy repo files straight to the destination.
-   - `mcp.json`: keep only the servers the user chose under `mcpServers`, with every placeholder filled (section 6). Drop skipped servers.
+3. Build the payload in a temporary folder; never copy repo files directly to the destination.
+   - `mcp.json`: keep only the servers the user chose under `mcpServers`, with every placeholder filled (section 6).
    - `config.yml`: keep only the keys of the approved groups, with `modelRoles`, `retry.fallbackChains` and `providers` adapted to the user's models (question e) and the review items from section 3 applied.
-   - `models.yml`: keep only the providers the user wants. The `opencode` provider (`apiKey: public`) stays only if they say so.
+   - `models.yml`: keep only the providers the user wants; drop `opencode` (`apiKey: public`) unless requested.
    - Agents, skills, extensions: only the chosen items.
    - Check the payload has no `<PLACEHOLDER>` left and parses (JSON/YAML).
 4. Write the payload. For each file that already exists at the destination, back it up first, then apply the answer to question f:
