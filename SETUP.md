@@ -57,17 +57,30 @@ Wait for an explicit yes. If the user changes anything, show the plan again.
 
 Verify the target agent's current docs for skill and agent locations and formats before writing. Do not guess paths or keys. Where the mapping is approximate, say so.
 
+For every agent below, install only the groups and items the user approved, and follow the merge or replace rules in the omp step 3 for any file that already exists.
+
 ### omp (`~/.omp/agent/`)
 
 1. Install omp only if missing and only after asking: `curl -fsSL https://omp.sh/install | sh`. Then check `omp --version`.
-2. Copy, with backups of existing files:
-   - `omp/config.yml`, `omp/models.yml`, `omp/mcp.json` to `~/.omp/agent/`
-   - `omp/agents/*.md` to `~/.omp/agent/agents/`
-   - `omp/extensions/` to `~/.omp/agent/extensions/`
-   - `omp/themes/*.json` to `~/.omp/agent/themes/`
-   - each chosen `skills/<name>/` to `~/.omp/agent/skills/<name>/`
-3. Fill the placeholders in `mcp.json` (section 6).
-4. `models.yml` includes an `opencode` provider with `apiKey: public`. Keep it only if the user wants it.
+2. Touch only the groups the user approved in section 2. "Install as it is" approves every group; "choose parts" approves only the groups named. A group that was not approved is not read, written or backed up.
+
+   | Group | Source | Destination |
+   |---|---|---|
+   | models and roles | `omp/config.yml`, `omp/models.yml` | `~/.omp/agent/` |
+   | MCP servers | `omp/mcp.json` (only the chosen servers) | `~/.omp/agent/mcp.json` |
+   | subagents | chosen `omp/agents/*.md` | `~/.omp/agent/agents/` |
+   | extensions | chosen `omp/extensions/*` | `~/.omp/agent/extensions/` |
+   | theme | `omp/themes/*.json` | `~/.omp/agent/themes/` |
+   | skills | each chosen `skills/<name>/` | `~/.omp/agent/skills/<name>/` |
+
+3. For each approved file that already exists at the destination, back it up first, then apply the answer to question f:
+   - **Merge** (default): keep every key, server, agent and skill the user already has. Add only missing entries. When a key exists on both sides with different values, show both and ask which to keep. For `config.yml`, merge only the keys of the approved group (for example `modelRoles`, `retry.fallbackChains`, `providers`); for `mcp.json`, add the chosen servers under `mcpServers` without removing others. For a folder (agent, skill, extension) with the same name, ask before replacing it.
+   - **Replace**: overwrite the destination file with the repo version. Only with an explicit yes for that file.
+   - Destination missing: copy the repo version as is.
+4. Fill the placeholders in the written `mcp.json` (section 6).
+5. `models.yml` includes an `opencode` provider with `apiKey: public`. Keep it only if the user wants it.
+
+Example: the user chose "skills only" and already has `config.yml`, `models.yml` and `mcp.json`. Write only `~/.omp/agent/skills/<name>/` for the chosen skills. Do not open, back up or change the existing config files.
 
 ### Claude Code
 
