@@ -49,7 +49,7 @@ Before writing anything, show:
 Wait for an explicit yes. If the user changes anything, show the plan again.
 
 **Review items in `omp/config.yml` before keeping them** (ask what the user wants):
-- `dev.autoqa*`, `share.*`, `collab.*`, `stream.*`: these point to external omp services. Keep or disable by the user's choice. Do not keep `dev.autoqaConsent: granted` without asking.
+- `share.*`, `collab.*`, `stream.*`: these point to external omp services. Keep or disable by the user's choice.
 - `modelRoles`, `retry.fallbackChains`, `providers.*`: model ids must match the user's providers.
 - `theme.dark` is `titanium`. The bundled theme `dark-github-transparente` is not active unless the user asks.
 

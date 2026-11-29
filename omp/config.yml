@@ -423,9 +423,4 @@ error:
 recap:
   enabled: true
   idleSeconds: 240
-dev:
-  autoqa: true
-  autoqaPush:
-    endpoint: https://qa.omp.sh/v1/grievances
-  autoqaConsent: granted
 setupVersion: 3
