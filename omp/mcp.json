@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "craft-anything": {
+      "args": [
+        "mcp",
+        "--all-tools",
+        "--deep"
+      ],
+      "command": "<CRAFT_ANYTHING_CLI_PATH>",
+      "type": "stdio"
+    },
+    "rea": {
+      "type": "stdio",
+      "command": "/usr/bin/node",
+      "args": [
+        "/usr/bin/rea",
+        "mcp"
+      ],
+      "env": {
+        "GHIDRA_INSTALL_DIR": "<GHIDRA_INSTALL_DIR>",
+        "JAVA_HOME": "<JAVA_HOME>"
+      }
+    },
+    "crawl4ai": {
+      "type": "sse",
+      "url": "http://<CRAWL4AI_HOST>:<CRAWL4AI_PORT>/mcp/sse",
+      "headers": {
+        "Authorization": "!printf 'Bearer %s' \"$(cat ~/.config/crawl4ai/token)\""
+      },
+      "timeout": 180000
+    }
+  }
+}

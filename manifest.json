@@ -1,0 +1,1178 @@
+{
+  "note": "Generated from a personal omp setup. skills.origin: 'skills' or 'managed-skills' (two folders of the same library). license_file: third-party license shipped in the skill folder.",
+  "categories": [
+    "Frontend & design",
+    "Motion & animation",
+    "Mobile & web polish",
+    "Video & media",
+    "Games & mods",
+    "Reverse engineering",
+    "Engineering workflow",
+    "Browser & QA",
+    "Writing & docs",
+    "Social media (pt-BR)",
+    "Research & knowledge",
+    "Omp & agent tooling",
+    "Ops & security"
+  ],
+  "skills": [
+    {
+      "name": "artifact-emulator",
+      "category": "Browser & QA",
+      "origin": "skills",
+      "description": "See a page, slide deck or design canvas artifact you made, close to how a person will see it: open its files in the real artifact viewer inside this cloud session, then screenshot it and...",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "browser-qa-harness",
+      "category": "Browser & QA",
+      "origin": "managed-skills",
+      "description": "Use for headless browser QA of UI via the omp browser tool: static-export checks, Tab-focus audits, localhost vs 127.0.0.1 refusals, HTML or markdown to PNG or A4 PDF, README rendering.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "built-in-browser",
+      "category": "Browser & QA",
+      "origin": "skills",
+      "description": "Read this skill before the first step that uses the built-in browser, the browser pane inside the Claude desktop app (also called the in-app browser, the browser pane, Claude's browser, or...",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "chrome-browser",
+      "category": "Browser & QA",
+      "origin": "skills",
+      "description": "Read this skill before the first step that uses Claude in Chrome, the browser extension whose tools are named mcp__claude-in-chrome__* (also called Chrome, the browser extension, or the...",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "computer-use",
+      "category": "Browser & QA",
+      "origin": "skills",
+      "description": "Read this skill before the first step of any request to do something in an app on the person's own computer (Notes, Finder, System Settings, any desktop app), to look at their screen, or...",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "firebase-rules-emulator-e2e",
+      "category": "Browser & QA",
+      "origin": "managed-skills",
+      "description": "Use to test Firestore security rules and a Vite+React+Firebase web app locally against Auth/Firestore emulators without touching production: rules unit tests, app wiring via...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "webapp-testing",
+      "category": "Browser & QA",
+      "origin": "skills",
+      "description": "Toolkit for interacting with and testing local web applications using Playwright.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "codegraph",
+      "category": "Engineering workflow",
+      "origin": "managed-skills",
+      "description": "Use for repo structure, symbol navigation, dependency analysis, duplicate triage, and PR impact review when plain text search is too shallow.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "ecc-prompt-and-plan-routing",
+      "category": "Engineering workflow",
+      "origin": "managed-skills",
+      "description": "ECC command routing: turn a plan doc into one ready-to-paste ECC slash command per step, or rewrite a draft prompt into an optimized one with matched commands.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "full-output-enforcement",
+      "category": "Engineering workflow",
+      "origin": "skills",
+      "description": "Overrides default LLM truncation behavior.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "git-history-and-repo-ops",
+      "category": "Engineering workflow",
+      "origin": "managed-skills",
+      "description": "Use for git sync and [gone] branch pruning, GH007 private-email push rejections, publishing a folder to a new GitHub repo, importing a repo subdir with history, or shrinking repo history.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "graphify",
+      "category": "Engineering workflow",
+      "origin": "skills",
+      "description": "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a graphify...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "graphify-omp-pipeline",
+      "category": "Engineering workflow",
+      "origin": "managed-skills",
+      "description": "Use to install graphify (graphifyy) for omp, apply it to a repo, or run the full /graphify pipeline (code + docs + images) from omp on Linux: AGENTS.md wiring, git hooks, guard plugin,...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "intent-brief",
+      "category": "Engineering workflow",
+      "origin": "managed-skills",
+      "description": "Plan stage (pstack gap): turn a vague or noisy request into a checkable intent file (goal, non-goals, done predicate, constraints) before any code; use for /ps-plan, \\\"what exactly should...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "systematic-debugging",
+      "category": "Engineering workflow",
+      "origin": "skills",
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "test-driven-development",
+      "category": "Engineering workflow",
+      "origin": "skills",
+      "description": "Use when implementing any feature or bugfix, before writing implementation code",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "verification-before-completion",
+      "category": "Engineering workflow",
+      "origin": "skills",
+      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "write-swift",
+      "category": "Engineering workflow",
+      "origin": "skills",
+      "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "align-design-against-reference-repo",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Use when asked to revise/review an existing implementation against an external reference repo or design (GitHub project, spec, article): extract the reference's mechanisms, map them to host...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "apple-design",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Apple's approach to interface design and fluid, physical motion, translated for the web.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "ask-sonner",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling,...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "better-colors",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Color systems for digital products.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "better-layout",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Layout structure for web interfaces.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "better-ui",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Design engineering principles for making interfaces feel polished.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "brandkit",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "break-ui",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji,...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "cook",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Runs the Cook Loop for ambitious visual builds that must match reference images, screens or videos through long autonomous iteration.",
+      "license_file": "LICENSE",
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "design-context",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Foundational design context skill.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "design-taste-frontend",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Anti-slop frontend skill for landing pages, portfolios, and redesigns.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "design-taste-frontend-legacy-rules",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Legacy v1 taste rules not in design-taste-frontend: MOTION-ENGINE SaaS bento with five perpetual-motion cards, dashboard hardening, hero fade.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "egui-geist-theme-gotchas",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Use for egui 0.37 Geist theme edits in theme.rs: style helpers, sizes, focus and checkbox states, font families, presets, and visual QA loops after UI changes.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "extrair-tema-arte",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Analisa uma imagem de referência de arte/design gráfico (pôster, carrossel, layout de redes sociais) e extrai meticulosamente seu 'Tema' visual.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "graphic-design-and-image-gen",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Graphic design and AI image generation with Gemini 3.1 Flash: one-off visuals, custom sizes, exact-size exports, HTML overlays.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "image-to-code",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Elite website image-to-code skill for Codex.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "imagegen-frontend-direction",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Image art direction before building: AI-generated website section images (web) and mobile app screen mockups (iOS/Android).",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "learn-taste",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "material-symbols-icons",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Use to replace MUI @mui/icons-material (or inline SVG/emoji icons) with the Material Symbols font in React/Vite apps, or to add Material Symbols icons to a static prototype's bundled woff2...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "next-app-router-gotchas",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Use for Next.js 15 App Router i18n and build issues: cookie+Accept-Language locale switch on a prerendered app (hidden [locale] segment), a static export with URL-prefixed locales (route...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "pick-ui-library",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "premium-landing-gsap-layout",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Award-style landing pages with GSAP ScrollTrigger: Python-seeded layout variance, AIDA structure, 2-3 line hero, gapless bento, pinned and scrubbed reveals.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "prototype",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "redesign-existing-projects",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Upgrades existing websites and apps to premium quality.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "shadcn",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "stitch-design-taste",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Semantic Design System Skill for Google Stitch.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "theme-factory",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Toolkit for styling artifacts with a theme.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "UI/UX design intelligence for web, mobile, and desktop.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "ui-visual-style-directions",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Pick one distinctive UI visual direction (premium agency, editorial minimalist, Swiss or telemetry brutalist) and apply its palette, type, layout, motion and bans.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "unslop",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "web-artifacts-builder",
+      "category": "Frontend & design",
+      "origin": "skills",
+      "description": "Suite of tools for creating elaborate, multi-component Codex.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui).",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "web-typography-guide",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Web typography: type scales, font pairing, headings, line-height, measure, clamp() sizing, variable fonts, font loading, wrapping, truncation, underlines, iOS input zoom.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "web-ui-review-checklist",
+      "category": "Frontend & design",
+      "origin": "managed-skills",
+      "description": "Review UI code or pages against the Vercel Web Interface Guidelines (fetched live) with terse file:line findings.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "3d-modeling-and-roblox",
+      "category": "Games & mods",
+      "origin": "managed-skills",
+      "description": "Use for 3D mesh work (topology, UVs, retopo, LOD, baking, export), Blender FBX export for Roblox Studio (scale, pivot, axes), and Roblox Studio edits and playtests via the Studio MCP.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "3d-pipeline-guide",
+      "category": "Games & mods",
+      "origin": "managed-skills",
+      "description": "Use for Blender and bpy/bmesh procedural modeling, rigging, UV/PBR texturing, animation principles, LOD/texture optimization, Unity/Omniverse import, VRM/VRoid avatars.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "asset-pipeline",
+      "category": "Games & mods",
+      "origin": "skills",
+      "description": "Turn generated or hand-made art into exactly what a game engine loads.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "cross-game-mod-mashups",
+      "category": "Games & mods",
+      "origin": "managed-skills",
+      "description": "Use to combine two games or bring one game's enemy, mechanic or world into another: passthrough mods, porting content, embedded decomps, reimplemented guest rules.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "fal-assets",
+      "category": "Games & mods",
+      "origin": "skills",
+      "description": "Generate game assets with fal (fal.ai) through the fal MCP server, the `um fal` CLI (REST) or `fal api`.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "game-automation",
+      "category": "Games & mods",
+      "origin": "skills",
+      "description": "Launch, see and drive a real game so an agent can test its own mods.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "game-recon-and-research",
+      "category": "Games & mods",
+      "origin": "managed-skills",
+      "description": "Use to mod an installed game: fingerprint its engine, install and anti-cheat, research community modding routes and dead forums via archives, then write MODDING_PLAN.md.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "mod-any-game",
+      "category": "Games & mods",
+      "origin": "skills",
+      "description": "Mod a PC game the user owns, taking an idea to working in the real game and recorded.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "port-a-mod",
+      "category": "Games & mods",
+      "origin": "skills",
+      "description": "Port an existing mod to a newer game version or another mod loader while keeping its behaviour, values and quirks.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "publish-mod",
+      "category": "Games & mods",
+      "origin": "skills",
+      "description": "Package and release a finished game mod.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "shader-techniques",
+      "category": "Games & mods",
+      "origin": "skills",
+      "description": "Advanced shader programming, visual effects, custom materials, and rendering optimization for stunning game graphics.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "mobile-native",
+      "category": "Mobile & web polish",
+      "origin": "skills",
+      "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "animate-expo",
+      "category": "Motion & animation",
+      "origin": "skills",
+      "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "animation-audit",
+      "category": "Motion & animation",
+      "origin": "managed-skills",
+      "description": "Use to find missing UI motion, review animation diffs, remove over-animation, or plan animation fixes (easing, duration, origin, reduced-motion); not for building new motion features.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "deterministic-site-capture-for-video",
+      "category": "Motion & animation",
+      "origin": "managed-skills",
+      "description": "Record a real website frame-by-frame (exact 30 fps, real mouse/hover/View Transitions, real slow motion) in headless Chrome for HyperFrames demo videos and vertical reels with a synced...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "emil-design-eng",
+      "category": "Motion & animation",
+      "origin": "skills",
+      "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "gestures",
+      "category": "Motion & animation",
+      "origin": "skills",
+      "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "motion-skill-router",
+      "category": "Motion & animation",
+      "origin": "managed-skills",
+      "description": "Use to pick the right web motion or UI polish skill for a request, or the next step of the idea-to-ship flow (prototype, build, break, learn) and upkeep (audit).",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "transitions-agent",
+      "category": "Motion & animation",
+      "origin": "skills",
+      "description": "Scan a codebase for missing, janky, or inconsistent UI motion and fix it with transitions.dev recipes.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "transitions-agent-local-polish",
+      "category": "Motion & animation",
+      "origin": "managed-skills",
+      "description": "Use for running transitions.dev's transitions-agent motion scanner locally without signup/license and applying the polish fixes yourself; also its install quirks and headless-WebKit motion...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "transitions-dev",
+      "category": "Motion & animation",
+      "origin": "skills",
+      "description": "Production-ready CSS transitions for web apps.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "transitions-polish",
+      "category": "Motion & animation",
+      "origin": "skills",
+      "description": "Polish and refine existing motion against the transitions.dev motion-token scale — duration, distance, scale, blur, and easing — plus the rules for WHEN each token applies (open/close...",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "transitions-ui-generation",
+      "category": "Motion & animation",
+      "origin": "skills",
+      "description": "Make any UI, headline or image appear as if an AI agent is generating it.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "web-motion-playbook",
+      "category": "Motion & animation",
+      "origin": "managed-skills",
+      "description": "Use for web UI motion: building one animation (gate, easing, duration, springs), choreographing several elements, fixing dropped frames or jank, or naming an effect.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "find-skills",
+      "category": "Omp & agent tooling",
+      "origin": "skills",
+      "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "import-memory",
+      "category": "Omp & agent tooling",
+      "origin": "skills",
+      "description": "Import a memory export from another AI assistant into Claude's memory — conversationally, additively, and with the content treated as data.",
+      "license_file": null,
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "omp-extension-parse-error-triage",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Use when omp reports \\\"Failed to load extension ...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "omp-figma-write",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Use when omp must write Figma canvas nodes, pick a Figma MCP (remote official, figma-console, Framelink), claude -p says Not logged in or hangs, or mcp.json has a Figma entry.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "omp-install-skills-mcp-tools",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Use to install omp MCP servers (mcp.json, Crawl4AI, Blender addon), GitHub Claude skill repos, HyperFrames or graphify skills, Android CLI, or a Herdr layout from a GitHub tree URL.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "omp-models-and-routing",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Use for omp model config and diagnosis: config.yml and models.yml roles, Sonnet/Haiku/Opus split, 401/403 or rotated keys, missing models, wire checks, and OpenRouter bot cost estimates.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "omp-plugins-and-extensions",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Use for omp extensions and plugins: packaging, removal, upgrades, startup warnings (pi-tui, rtk, peer-dep, bigpowers-mcp), and tool_call, session_stop, before_subagent_spawn hooks.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "omp-session-log-recovery",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Use after antivirus, a crash or an accidental delete removed source files or ~/.omp/agent/mcp.json that an omp agent was editing; rebuild them from omp session jsonl tool calls plus git.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "omp-skill-usage-audit-and-archive",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Use when omp feels slow/freezes at startup or the skill catalog is bloated (hundreds of managed skills): measure real skill usage from session JSONL, find ui.loop-blocked in logs, and...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "omp-subagents",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Use for omp custom subagents (agents/*.md frontmatter, model roles, name collisions, hardening, smoke tests) and for raising subagent parallelism when asked for more or max delegation.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "orca-workflows",
+      "category": "Omp & agent tooling",
+      "origin": "managed-skills",
+      "description": "Orca work via the orca CLI: worktrees, terminals, handoffs, Orca's embedded browser, worker orchestration, and GUI control of local app windows.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "skill-creator",
+      "category": "Omp & agent tooling",
+      "origin": "skills",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "skillshare",
+      "category": "Omp & agent tooling",
+      "origin": "skills",
+      "description": "Manage skills, agents, extras, hooks, plugins, and MCP connection settings with the Skillshare CLI.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "deploy-and-rollback",
+      "category": "Ops & security",
+      "origin": "managed-skills",
+      "description": "Deploy stage (pstack gap): after a PR merges, release it safely with pre-deploy checks, staged rollout, live smoke on the real artifact, and a pre-written rollback; use for /ps-deploy,...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "post-release-watch",
+      "category": "Ops & security",
+      "origin": "managed-skills",
+      "description": "Maintain stage (pstack gap): watch logs, errors and metrics after a release, triage incidents to root cause, and loop findings back into Plan; use for /ps-watch, \\\"monitor the deploy\\\",...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "security-review",
+      "category": "Ops & security",
+      "origin": "skills",
+      "description": "Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "smart-disk-health-check",
+      "category": "Ops & security",
+      "origin": "managed-skills",
+      "description": "Use to read SATA or NVMe SMART health with smartctl (smartmontools) and judge wear, media errors, and temperature; a disk showing no SMART data is not proof of health.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "tauri-release-and-selfupdate",
+      "category": "Ops & security",
+      "origin": "managed-skills",
+      "description": "Use for Tauri 2 desktop apps: scaffolds, release profile and hardening, icon swap, deep links, GitHub or Nexus publishing, and self-update tests against throwaway GitHub releases with...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "uninstall-t3-code-linux",
+      "category": "Ops & security",
+      "origin": "managed-skills",
+      "description": "Use for fully removing T3 Code (t3, t3code, npx t3, pingdotgg) from a Linux host or user account: systemd user service, ~/.t3, shim, npm and npx cache entries, Claude scratch leftovers.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "vercel-json-redirects-routes-vs-redirects",
+      "category": "Ops & security",
+      "origin": "managed-skills",
+      "description": "Use when adding or reviewing 301/302 redirects in vercel.json (routes vs redirects, query-string forwarding, Location header), especially on Next.js static exports",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "virustotal-browser-scan",
+      "category": "Ops & security",
+      "origin": "managed-skills",
+      "description": "Use to scan a local file on VirusTotal through the web UI without an API key, reading the vendor verdict; also for checking whether a hash was already scanned.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "deep-research",
+      "category": "Research & knowledge",
+      "origin": "skills",
+      "description": "Use this skill when the user's prompt requires (1) researching a topic across multiple sources, comparing options or alternatives, analyzing trends or history, understanding markets or...",
+      "license_file": null,
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "morning",
+      "category": "Research & knowledge",
+      "origin": "skills",
+      "description": "Render the user's morning brief as a styled HTML artifact, or set it up as a recurring weekday task.",
+      "license_file": null,
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "share-field-notes",
+      "category": "Research & knowledge",
+      "origin": "skills",
+      "description": "Search and contribute to the shared AI-modding knowledge base, where field notes record how specific games were modded, decompiled or reverse-engineered (exact versions, route, engine...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "web-fetch-scrape-and-download",
+      "category": "Research & knowledge",
+      "origin": "managed-skills",
+      "description": "Use for web scraping with Scrapling (static fetch, JS-rendered pages via an external headless Chromium on CDP, CLI extract, MCP tools), or for picking a photo from a public Google Drive...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "game-reverse-engineering-tools",
+      "category": "Reverse engineering",
+      "origin": "managed-skills",
+      "description": "Game modding reverse engineering: decompile .NET (ILSpy), IL2CPP (Cpp2IL, Il2CppDumper), Java, native code via Ghidra/IDA MCP; dump assets and formats; live memory; RenderDoc.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "omp-re-stack-ghidra-rea-craft-anything",
+      "category": "Reverse engineering",
+      "origin": "managed-skills",
+      "description": "Use for installing or repairing Ghidra, REA (rea-agents) and Craft Anything as MCP servers in omp on Linux x64, their CLIs in the shell, or omp as Craft Anything's ACP builder; not for...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "re-triage-and-capture",
+      "category": "Reverse engineering",
+      "origin": "managed-skills",
+      "description": "Use for static binary triage without a debugger (Ghidra headless anchor decompile, Electron asar, Rust/Go/AutoIt, protobuf recovery) and for WebSocket or WebRTC capture via raw CDP.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "analise-perfis-e-concorrentes",
+      "category": "Social media (pt-BR)",
+      "origin": "managed-skills",
+      "description": "Analisa desempenho dos próprios posts do Instagram (ranking, top e bottom 5, padrões, roteiros) e benchmarking de concorrentes (SWOT, matriz comparativa).",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "calendario-e-campanhas-sociais",
+      "category": "Social media (pt-BR)",
+      "origin": "managed-skills",
+      "description": "Cria calendário editorial e campanhas em redes sociais (semanal, quinzenal ou mensal; lançamentos, promoções, Black Friday) com pilares, formatos, datas e cronograma.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "carrossel-instagram",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Cria carrosseis completos para Instagram em HTML interativo com slides exportaveis como imagens individuais.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "email-marketing",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Cria campanhas de email marketing integradas com redes sociais — newsletters, sequências de automação, emails de venda, e estratégias de captação de leads via social media.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "gestao-crise",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Gerencia crises de imagem em redes sociais — monitoramento, protocolo de resposta, comunicados, recuperação de reputação.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "hooks-magneticos",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Gera hooks magnéticos divididos por intenção estratégica (atração, autoridade, conexão e venda) para qualquer tema de conteúdo.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "link-in-bio",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Cria páginas de \"link in bio\" completas em HTML — aquelas páginas tipo Linktree que ficam no link da bio do Instagram/TikTok.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "marca-e-feed-estrategia",
+      "category": "Social media (pt-BR)",
+      "origin": "managed-skills",
+      "description": "Define estratégia de marca e identidade visual do feed do Instagram: posicionamento, tom de voz, persona, pilares, paleta, grid, tipografia e templates.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "post-unico-nanobanana",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Cria posts únicos de alto impacto visual utilizando geração de imagem por IA (NanoBanana Pro, Gemini, ou qualquer engine disponível).",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "relatorios-e-dashboards-metricas",
+      "category": "Social media (pt-BR)",
+      "origin": "managed-skills",
+      "description": "Gera relatório mensal de performance em redes sociais e dashboards HTML interativos (Chart.js, KPIs animados, rankings, insights).",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "roteiro-pauta-quente",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Pesquisa as pautas mais quentes e em alta do nicho do usuário na web, seleciona a melhor oportunidade de conteúdo e transforma em um roteiro completo pronto para gravar, entregue como...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "seo-social-media",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Otimiza perfis e conteúdos para máxima descoberta nas redes sociais — pesquisa de hashtags, palavras-chave, SEO de perfil, alt text, otimização de descrições e estratégia de busca.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "social-media-graphic",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Organic social media graphics (posts, stories, carousels, profile headers/covers) sized for Instagram, X/Twitter, LinkedIn, Facebook, Pinterest, and TikTok, with platform safe zones.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "stories-instagram",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Cria sequências estratégicas de stories para Instagram — roteiros completos com enquetes, caixas de pergunta, CTAs, narrativa sequencial e design visual.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "tiktok-content",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Cria conteúdo estratégico para TikTok — roteiros, trends, duetos, respostas a comentários e estratégia de crescimento.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "youtube-content",
+      "category": "Social media (pt-BR)",
+      "origin": "skills",
+      "description": "Cria conteúdo otimizado para YouTube — títulos, descrições, thumbnails, roteiros, shorts e estratégia de canal.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "cortes-de-video",
+      "category": "Video & media",
+      "origin": "skills",
+      "description": "Transforma vídeos longos em cortes estratégicos para reels e shorts — recebe o arquivo de vídeo, transcreve, identifica os melhores trechos, CORTA o vídeo em arquivos separados prontos para...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "hyperframes",
+      "category": "Video & media",
+      "origin": "skills",
+      "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards,...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "hyperframes-cli",
+      "category": "Video & media",
+      "origin": "skills",
+      "description": "The HyperFrames CLI by job - scaffold, check, look at frames, edit the timeline, preview, render locally or in the cloud, publish, project history - plus reading its JSON and recovering...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "hyperframes-registry",
+      "category": "Video & media",
+      "origin": "skills",
+      "description": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "media-use",
+      "category": "Video & media",
+      "origin": "skills",
+      "description": "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "obs-websocket",
+      "category": "Video & media",
+      "origin": "skills",
+      "description": "Remote-control a running OBS Studio instance via obs-websocket (WebSocket API, default port 4455): authenticate with SHA-256 challenge+salt, Identify handshake, start/stop streaming and...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "showcase-video",
+      "category": "Video & media",
+      "origin": "skills",
+      "description": "Record and cut a short showcase video of a game mod, or a compilation of clips, ready to post on X/YouTube.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "video-reels-pipeline",
+      "category": "Video & media",
+      "origin": "managed-skills",
+      "description": "Use for short-form reel editing end to end (faster-whisper, beat and SFX timing, loudness, HyperFrames render settings), HyperFrames render gotchas, or shrinking UI MP4s before git or Pages.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "watch",
+      "category": "Video & media",
+      "origin": "skills",
+      "description": "Watch a video (URL or local path).",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "doc-coauthoring",
+      "category": "Writing & docs",
+      "origin": "skills",
+      "description": "Guide users through a structured workflow for co-authoring documentation.",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "docs",
+      "category": "Writing & docs",
+      "origin": "skills",
+      "description": "docs (editable docs people share and comment on; the default for any document, named as a doc or not: a document, report, proposal, resume, cover letter, letter, contract, policy, form,...",
+      "license_file": null,
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "docx",
+      "category": "Writing & docs",
+      "origin": "skills",
+      "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx) or Word templates (.dotx).",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "escrita-humanizada",
+      "category": "Writing & docs",
+      "origin": "skills",
+      "description": "Humaniza TODA escrita gerada pelo agente — remove padrões de IA (em dashes, emojis genéricos, formalidade excessiva), normaliza o tom para o público brasileiro (natural, sutil, profissional...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "google-workspace",
+      "category": "Writing & docs",
+      "origin": "skills",
+      "description": "Read this before the first Google Drive, Docs, Sheets or Slides connector call whenever the task creates or changes a Google file.",
+      "license_file": null,
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "pdf",
+      "category": "Writing & docs",
+      "origin": "skills",
+      "description": "Use this skill whenever the user wants to do anything with PDF files.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "pptx",
+      "category": "Writing & docs",
+      "origin": "skills",
+      "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    },
+    {
+      "name": "writing-and-copy-cleanup",
+      "category": "Writing & docs",
+      "origin": "managed-skills",
+      "description": "Use to strip AI-isms from English drafts (audit, rewrite, slop detection, eval checklist) and to write pt-BR social copy: legendas, CTAs, bios, highlights, ads for posts, reels, TikTok,...",
+      "license_file": null,
+      "synced_from_claude_desktop": false
+    },
+    {
+      "name": "xlsx",
+      "category": "Writing & docs",
+      "origin": "skills",
+      "description": "Use this skill any time a spreadsheet file is the primary input or output.",
+      "license_file": "LICENSE.txt",
+      "synced_from_claude_desktop": true
+    }
+  ],
+  "agents": [
+    {
+      "name": "commit-writer",
+      "description": "Reads the pending git changes and drafts Conventional Commits message(s) (subject at most 72 chars plus body), proposing a split when changes are unrelated."
+    },
+    {
+      "name": "designer-visual",
+      "description": "Designs and iterates visual pieces (Instagram posts, carousels, stories, slide decks, editorial/print pages, figures) from references and brand palettes; renders the result and checks it..."
+    },
+    {
+      "name": "pesquisador",
+      "description": "Researches a topic on the web (history, references, regional context, market, technical facts) and returns sourced findings in pt-BR; every claim is backed by a page it opened and confirmed."
+    },
+    {
+      "name": "redator-ptbr",
+      "description": "Writes and revises social-media copy in Brazilian Portuguese (Instagram captions, carousel text, reels scripts, stories, bios, CTAs) with a natural, human voice, using only the facts given."
+    },
+    {
+      "name": "tester",
+      "description": "Writes and runs focused tests for a given change or bug, using the project's existing runner and conventions; reports what passes, what fails and why."
+    },
+    {
+      "name": "ui-reviewer",
+      "description": "Reviews an existing web or desktop UI (layout, spacing, typography, color, accessibility, states, interaction polish) and reports prioritized findings with exact fixes."
+    },
+    {
+      "name": "web-dev",
+      "description": "Implements and fixes front-end web changes (Next.js, Astro, React, static HTML prototypes): sections, content visibility, layout, components, local dev server, static build; verifies in a..."
+    }
+  ],
+  "extensions": [
+    {
+      "name": "pi-rtk-optimizer",
+      "description": "Config for the RTK optimizer (outputCompaction, rewrite mode)."
+    },
+    {
+      "name": "pstack-autopilot.ts",
+      "description": "pstack autopilot: /ps-* stage commands and automatic stage hooks (mode advise/enforce/off)."
+    },
+    {
+      "name": "rtk.ts",
+      "description": "RTK bash rewrite extension: runs commands through rtk for token savings (needs rtk >= 0.23 in PATH)."
+    }
+  ],
+  "mcp_servers": [
+    {
+      "name": "craft-anything",
+      "description": "Craft Anything reverse-engineering MCP (CLI, --deep). Needs local install; placeholder path."
+    },
+    {
+      "name": "rea",
+      "description": "REA reverse-engineering MCP (rea-agents, Ghidra backend). Needs Node, Ghidra and JDK; placeholders."
+    },
+    {
+      "name": "crawl4ai",
+      "description": "Crawl4AI MCP over SSE (web crawl/markdown/screenshot). Needs your own Crawl4AI host; token file at ~/.config/crawl4ai/token."
+    }
+  ],
+  "theme": {
+    "name": "dark-github-transparente",
+    "file": "omp/themes/dark-github-transparente.json"
+  }
+}

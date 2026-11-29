@@ -1,0 +1,431 @@
+theme:
+  dark: titanium
+  light: light
+symbolPreset: nerd
+statusLine:
+  preset: default
+  separator: powerline-thin
+  contextLine: embedded
+  sessionAccent: true
+  transparent: false
+  compactThinkingLevel: true
+  showHookStatus: true
+display:
+  shimmer: classic
+  pinnedAgents: collapsed
+  smoothStreaming: true
+  hideToolActivity: false
+  showTokenUsage: true
+  showTurnTime: false
+  collapseCompacted: true
+  subagentLivePreview: true
+terminal:
+  showImages: true
+  showProgress: false
+tui:
+  renderMermaid: true
+  reactions: true
+  mouse: false
+  tight: false
+  hyperlinks: auto
+  resizeScrollback: rebuild
+modelRoles:
+  default: anthropic/claude-opus-5-5:medium
+  smol: anthropic/claude-haiku-5-5
+  task: anthropic/claude-haiku-5-5:high
+  slow: anthropic/claude-opus-5-5:high
+  plan: anthropic/claude-opus-5-5:high
+  advisor: openai-codex/gpt-6.2-sol:medium
+  vision: anthropic/claude-haiku-5-5:low
+  DESIGNER: anthropic/claude-sonnet-5-5:medium
+  tiny: anthropic/claude-haiku-5-5
+  memory: "@tiny"
+  commit: anthropic/claude-haiku-5-5
+  judge: openrouter/~typesafe/jev-latest
+  web: anthropic/claude-haiku-5-5:medium
+cycleOrder:
+  - smol
+  - default
+  - slow
+defaultThinkingLevel: auto
+thinkingBudgets:
+  minimal: 1024
+  low: 2048
+  medium: 8192
+  high: 16384
+  xhigh: 32768
+  max: 32768
+providers:
+  openai-codex:
+    codeMode: "off"
+    codeModeDirectTools: []
+  openaiWebsockets: auto
+  cacheRetention: auto
+  openrouterVariant: default
+  fetch: auto
+  webSearchTimeoutSeconds: 60
+  streamFirstEventTimeoutSeconds: -1
+  streamIdleTimeoutSeconds: -1
+  anthropic:
+    serverSideFallback: false
+retry:
+  enabled: true
+  baseDelayMs: 500
+  maxRetries: 10
+  maxDelayMs: 300000
+  waitForUsageReset: false
+  modelFallback: true
+  usageAwareFallback: true
+  usageReservePct: 10
+  usageReservePolicy: auto
+  fallbackRevertPolicy: cooldown-expiry
+  fallbackChains:
+    default:
+      - anthropic/claude-haiku-5-5:medium
+      - anthropic/claude-sonnet-5-5:medium
+      - openai-codex/gpt-6-luna:medium
+    task:
+      - anthropic/claude-haiku-5-5:high
+      - anthropic/claude-haiku-5-5:medium
+      - anthropic/claude-sonnet-5-5:medium
+    slow:
+      - anthropic/claude-opus-5-5:high
+      - openai-codex/gpt-6.1-sol:high
+      - anthropic/claude-haiku-5-5:high
+    plan:
+      - anthropic/claude-opus-5-5:high
+      - openai-codex/gpt-6.1-sol:high
+      - anthropic/claude-haiku-5-5:high
+    smol:
+      - anthropic/claude-haiku-5-5
+      - openai-codex/gpt-6-luna:low
+    tiny:
+      - openai-codex/gpt-6-luna:low
+      - anthropic/claude-haiku-5-5:low
+    memory:
+      - openai-codex/gpt-6-luna:low
+      - anthropic/claude-sonnet-5-5:low
+      - anthropic/claude-haiku-5-5
+    advisor:
+      - openai-codex/gpt-6.1-sol:high
+      - anthropic/claude-opus-5-5:high
+    vision:
+      - openai-codex/gpt-6-luna:low
+      - anthropic/claude-haiku-5-5:low
+    DESIGNER:
+      - openai-codex/gpt-6.1-sol:medium
+      - anthropic/claude-opus-5-5:medium
+    commit:
+      - openai-codex/gpt-6-luna:low
+      - anthropic/claude-haiku-5-5:low
+    judge: []
+advisor:
+  enabled: true
+  syncBacklog: "off"
+  immuneTurns: 3
+  maxNotesPerUpdate: 4
+  reviewMode: agent-end
+plan:
+  enabled: true
+  defaultOnStartup: false
+  autosave: true
+goal:
+  enabled: true
+  statusInFooter: true
+title:
+  refreshOnReplan: true
+task:
+  enabled: true
+  batch: true
+  enableEffort: true
+  maxEffort: max
+  maxConcurrency: 64
+  maxRecursionDepth: 3
+  maxRuntimeMs: 0
+  agentIdleTtlMs: 420000
+  softRequestBudget: 200
+  softRequestBudgetNotice: true
+  eager: always
+  enableLsp: false
+  isolation:
+    enabled: false
+    apply: true
+    merge: patch
+    commits: generic
+  prewalk: false
+  disabledAgents: []
+  agentModelOverrides:
+    scout: "anthropic/claude-haiku-5-5:low, anthropic/claude-haiku-5-5, openai-codex/gpt-6-luna:low"
+    sonic: "anthropic/claude-haiku-5-5:low, anthropic/claude-haiku-5-5, openai-codex/gpt-6-luna:low"
+    reviewer: "anthropic/claude-opus-5-5:high, openai-codex/gpt-6.1-sol:high, anthropic/claude-haiku-5-5:high"
+    security-reviewer: "openai-codex/gpt-6.1-sol:high, anthropic/claude-opus-5-5:high, anthropic/claude-sonnet-5-5:high"
+    thermo-nuclear-review-subagent: "anthropic/claude-opus-5-5:high, openai-codex/gpt-6.1-sol:high"
+    thermo-nuclear-code-quality-review-subagent: "anthropic/claude-opus-5-5:high, openai-codex/gpt-6.1-sol:high"
+    comment-sicko: "anthropic/claude-opus-5-5:medium, anthropic/claude-sonnet-5-5:medium"
+  agentAdvisor: {}
+  agentPrewalk: {}
+  agentServiceTierOverrides: {}
+  workerThreads: 8
+  autoParallel: "on"
+  perCallModel: "on"
+  perCallModelAllow:
+    - anthropic/claude-opus-5-5
+    - anthropic/claude-fable-5-2
+    - anthropic/claude-sonnet-5-5
+    - anthropic/claude-haiku-5-5
+    - openai-codex/gpt-6.2-astra
+    - openai-codex/gpt-6.1-sol
+compaction:
+  enabled: true
+  experimentalContextManagement: false
+  midTurnEnabled: true
+  asyncEnabled: true
+  methodOrder:
+    - remote
+    - snapcompact
+    - handoff
+    - shake
+    - soft
+  thresholdPercent: -1
+  thresholdTokens: -1
+  keepRecentTokens: 20000
+  autoContinue: true
+  v2RetainedMessageBudget: 64000
+  supersedeReads: true
+  dropUseless: true
+contextPromotion:
+  enabled: true
+extendedContext: false
+edit:
+  mode: hashline
+  fuzzyMatch: true
+  fuzzyThreshold: 0.95
+  recoverInlineEdits: true
+  blockAutoGenerated: true
+  enforceSeenLines: true
+  streamingAbort: false
+  blackbox:
+    enabled: false
+  autoRepair:
+    enabled: false
+read:
+  defaultLimit: 300
+  renderMarkdown: false
+  summarize:
+    enabled: true
+    prose: false
+    minBodyLines: 4
+    minCommentLines: 6
+    minTotalLines: 100
+    unfoldUntil: 50
+    unfoldLimit: 100
+  toolResultPreview: false
+readLineNumbers: false
+lsp:
+  enabled: true
+  lazy: true
+  shared: true
+  formatOnWrite: false
+  diagnosticsOnWrite: true
+  diagnosticsOnEdit: false
+  diagnosticsDeduplicate: true
+ttsr:
+  enabled: true
+  contextMode: discard
+  interruptMode: always
+  repeatMode: once
+  repeatGap: 10
+  builtinRules: true
+  disabledRules: []
+autoResume: false
+steeringMode: one-at-a-time
+followUpMode: one-at-a-time
+interruptMode: immediate
+loop:
+  mode: prompt
+  conditionTimeoutMs: 30000
+doubleEscapeAction: rewind
+treeFilterMode: default
+composer:
+  recallClearedDrafts: true
+  shape: box
+spelling:
+  typoDetection: true
+  autocomplete: auto
+  autocorrect: false
+emojiAutocomplete: true
+startup:
+  quiet: false
+  showSplash: false
+  setupWizard: true
+  checkUpdate: true
+  changelogMode: summary
+update:
+  channel: stable
+  auto: true
+marketplace:
+  autoUpdate: notify
+magicKeywords:
+  enabled: true
+  ultrathink: true
+  orchestrate: true
+  workflow: true
+  jevify: true
+bash:
+  enabled: true
+  allowCompoundCommands: false
+  autoBackground:
+    enabled: true
+    thresholdMs: 60000
+  direnv: auto
+  direnvLoadTimeoutMs: 30000
+shellMinimizer:
+  enabled: true
+  sourceOutlineLevel: default
+  maxCaptureBytes: 4194304
+eval:
+  py: true
+  js: true
+  tools:
+    enabled: true
+  autoBackground:
+    enabled: false
+    thresholdMs: 60000
+  workpool:
+    freshAgents: false
+python:
+  kernelMode: session
+async:
+  enabled: true
+  maxJobs: 100
+skills:
+  enabled: true
+  enableSkillCommands: true
+  enableClaudeUser: false
+  enableClaudeProject: true
+  enableCodexUser: false
+  enablePiUser: true
+  enablePiProject: true
+  enableAgentsUser: true
+  enableAgentsProject: true
+  customDirectories: []
+  ignoredSkills: []
+  includeSkills: []
+commands:
+  enableClaudeUser: false
+  enableClaudeProject: true
+  enableOpencodeUser: false
+  enableOpencodeProject: true
+tools:
+  approvalMode: yolo
+  approval: {}
+  intentTracing: true
+  abortOnFabricatedResult: true
+  artifactSpillThreshold: 50
+  artifactTailBytes: 20
+  artifactHeadBytes: 20
+  artifactTailLines: 500
+  outputMaxColumns: 768
+  speculativeExecution:
+    enabled: false
+    maxInFlight: 2
+  maxTimeout: 0
+  commandNotices: false
+todo:
+  enabled: true
+  reminders: true
+  remindersMax: 3
+  eager: default
+glob:
+  enabled: true
+grep:
+  enabled: true
+  contextBefore: 1
+  contextAfter: 3
+astGrep:
+  enabled: true
+astEdit:
+  enabled: true
+find:
+  enabled: "off"
+debug:
+  enabled: true
+launch:
+  enabled: true
+checkpoint:
+  enabled: true
+fetch:
+  enabled: true
+ask:
+  timeout: 0
+  notify: "on"
+web_search:
+  enabled: true
+security:
+  enabled: true
+github:
+  enabled: true
+  cache:
+    enabled: true
+    softTtlSec: 300
+    hardTtlSec: 604800
+browser:
+  enabled: true
+  headless: true
+  cmux: true
+  relay: false
+  freezeOnTurnEnd: true
+  idleCloseSec: 1800
+generate_image:
+  enabled: false
+computer:
+  enabled: false
+  display: all
+  maxWidth: 3840
+  maxHeight: 2400
+speechgen:
+  enabled: false
+vault:
+  enabled: false
+memory:
+  backend: "off"
+autolearn:
+  enabled: true
+  autoContinue: true
+commit:
+  mapReduceEnabled: true
+  mapReduceThreshold: 5000
+  mapBatchTokenBudget: 16000
+  cacheEnabled: true
+  cacheTtlDays: 14
+  changelogMaxDiffChars: 120000
+gc:
+  blobs: true
+  archive: true
+  wal: true
+  coldArchiveAfterDays: 30
+  retainNewestGlobal: 20
+  retainNewestPerCwd: 10
+share:
+  serverUrl: https://my.omp.sh/s
+  store: blob
+  redactSecrets: true
+collab:
+  relayUrl: wss://my.omp.sh
+  autoStart: "off"
+stream:
+  serverUrl: https://live.omp.sh
+  redactPatterns: []
+completion:
+  notify: "on"
+error:
+  notify: "off"
+recap:
+  enabled: true
+  idleSeconds: 240
+dev:
+  autoqa: true
+  autoqaPush:
+    endpoint: https://qa.omp.sh/v1/grievances
+  autoqaConsent: granted
+setupVersion: 3
