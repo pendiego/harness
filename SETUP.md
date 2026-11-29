@@ -57,7 +57,7 @@ Wait for an explicit yes. If the user changes anything, show the plan again.
 
 Verify the target agent's current docs for skill and agent locations and formats before writing. Do not guess paths or keys. Where the mapping is approximate, say so.
 
-For every agent below, install only the groups and items the user approved, and follow the merge or replace rules in the omp step 3 for any file that already exists.
+For every agent below, install only the groups and items the user approved: build the filtered payload and write it with the merge or replace rules from omp steps 3 and 4, mapped to that agent's own file formats.
 
 ### omp (`~/.omp/agent/`)
 
@@ -73,12 +73,16 @@ For every agent below, install only the groups and items the user approved, and 
    | theme | `omp/themes/*.json` | `~/.omp/agent/themes/` |
    | skills | each chosen `skills/<name>/` | `~/.omp/agent/skills/<name>/` |
 
-3. For each approved file that already exists at the destination, back it up first, then apply the answer to question f:
-   - **Merge** (default): keep every key, server, agent and skill the user already has. Add only missing entries. When a key exists on both sides with different values, show both and ask which to keep. For `config.yml`, merge only the keys of the approved group (for example `modelRoles`, `retry.fallbackChains`, `providers`); for `mcp.json`, add the chosen servers under `mcpServers` without removing others. For a folder (agent, skill, extension) with the same name, ask before replacing it.
-   - **Replace**: overwrite the destination file with the repo version. Only with an explicit yes for that file.
-   - Destination missing: copy the repo version as is.
-4. Fill the placeholders in the written `mcp.json` (section 6).
-5. `models.yml` includes an `opencode` provider with `apiKey: public`. Keep it only if the user wants it.
+3. Build the payload in a temporary folder before writing anything. Never copy repo files straight to the destination.
+   - `mcp.json`: keep only the servers the user chose under `mcpServers`, with every placeholder filled (section 6). Drop skipped servers.
+   - `config.yml`: keep only the keys of the approved groups, with `modelRoles`, `retry.fallbackChains` and `providers` adapted to the user's models (question e) and the review items from section 3 applied.
+   - `models.yml`: keep only the providers the user wants. The `opencode` provider (`apiKey: public`) stays only if they say so.
+   - Agents, skills, extensions: only the chosen items.
+   - Check the payload has no `<PLACEHOLDER>` left and parses (JSON/YAML).
+4. Write the payload. For each file that already exists at the destination, back it up first, then apply the answer to question f:
+   - **Merge** (default): keep every key, server, agent and skill the user already has. Add only missing entries from the payload. When a key exists on both sides with different values, show both and ask which to keep. For a folder (agent, skill, extension) with the same name, ask before replacing it.
+   - **Replace**: overwrite the destination file with the payload version. Only with an explicit yes for that file.
+   - Destination missing: write the payload version.
 
 Example: the user chose "skills only" and already has `config.yml`, `models.yml` and `mcp.json`. Write only `~/.omp/agent/skills/<name>/` for the chosen skills. Do not open, back up or change the existing config files.
 
