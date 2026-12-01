@@ -170,7 +170,7 @@ omp -p "…prompt that triggers the hook…" -e /tmp/probe.ts --no-session --mod
 #### 3. Hook → surface mapping (pattern: Choice/Noul/Score on Jev)
 | Pattern | Hook | Return / action |
 |---|---|---|
-| Routing and model tiering | `before_agent_start` | `pi.setModel`, `pi.setThinkingLevel` (a routing plugin did this before 0.4.0; now the model is the router) |
+| Routing and model tiering | `before_agent_start` | `pi.setModel`, `pi.setThinkingLevel` (omp-jev-router did this before 0.4.0; now the model is the router) |
 | Tool gate (Noul destructive + Choice allow/ask/deny) | `tool_call` | `{block:true, reason}` = deny; `undefined` = allow; ask = `ctx.ui.confirm(...)` (headless `hasUI === false` → false); `additionalContext` = non-blocking warning |
 | Verify finished work (Score/Noul) | `session_stop` | `{continue:true, additionalContext}` advisory, max 8; `{decision:"block", reason}` blocks until operator interrupts |
 | Cascade verify-and-escalate | `before_subagent_spawn` | `{model: "provider/id" or string[], note}` replaces the child's attempt-ordered patterns; `{block:true, reason}` refuses spawn. Redundant once subagents run on the router model |
@@ -186,4 +186,5 @@ Decision primitives (Jev API `POST https://openrouter.ai/api/alpha/decisions`, b
 - Ship new gates in `shadow` mode, measure false positives in the log, then `enforce`.
 - Prompt injection: command text and file content are hostile and can bias a verdict. The remote model must never be the sole deny authority.
 - Reuse existing plumbing in the extension (`callJev`, `apiCandidates`, auth breaker, cache keys, `logEvent`, `hash`, `safeInputText`, config validation). Do not add a second convention.
+- For Jev-specific config and gate calibration, see `omp-jev-router`.
 

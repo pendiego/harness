@@ -43,7 +43,7 @@ await tab.reload({ waitUntil: "networkidle0" });
 - Serve as a named supervised service with a port probe, not a backgrounded `( cmd & )` (it dies when the bash call returns): `bunx serve -l 8000 .` with `ready:{port:8000}`. Stopping it with `pkill -f "serve -l 8000"` reports "failed with exit code 1": expected.
 - Astro `preview`/`dev` may bind IPv6 only (`[::1]`). If `127.0.0.1` and `localhost` refuse, use `http://[::1]:<port>`. Check with `ss -ltnp` (Windows: `netstat -ano`). Astro dev also needs `--background` or a named service. A `ready: {port}` probe can time out for the same IPv6 reason while the server is up.
 - If `npx next start -p 3100` says unknown option, run the local binary:
-  `PORT=3100 ./node_modules/.bin/next start`
+  `PORT=3100 MALETA_SKIP_AUTH_ENV_CHECK=1 ./node_modules/.bin/next start`
 - Stop the dev server before a production build: both write `.next/`. Build-artifact tests may fail after only a dev run and pass after a real build. Read their skip conditions first.
 - `npm create astro@latest -- . --template minimal ...` in a non-empty dir can create a random-named subfolder (e.g. `beneficial-bar/`). Move its contents up (`cp -r sub/. .`), delete it, rename `name` in package.json, then `npm i`. `npx astro check` needs `@astrojs/check` and `typescript`.
 
@@ -68,7 +68,7 @@ await tab.reload({ waitUntil: "networkidle0" });
 5. In the same `tab.run`, check title/meta lengths, hreflang count, JSON-LD (`JSON.parse`). Check local src/href existence with fs in the outer cell.
 
 #### Publishing the test site
-The protected-branch guard blocks pushes to main: use a feature/initial-import branch. `commit.draft()` refuses a brand-new repo with everything staged: use plain `git commit` for the initial commit.
+The protected-branch guard blocks pushes to main: use a feature/initial-import branch (see `omp-git-release-and-landing`). `commit.draft()` refuses a brand-new repo with everything staged: use plain `git commit` for the initial commit.
 
 ## Source: browser-ui-qa-headless
 
@@ -233,7 +233,7 @@ latin = [(0x0000,0x00FF),(0x0131,0x0131),(0x0152,0x0153),(0x02BB,0x02BC),(0x02C6
 3. Print media: `page.emulateMediaType('print')` inside one `tab.run` (a later `emulate`/`goto` resets it), then screenshot bold and italic.
 4. A pre-rendered PDF regenerated from HTML can silently change content: diff the extracted text of old and new before replacing a published artifact.
 
-#### 7. Form pages with axe (static prototypes)
+#### 7. Form pages with axe (static prototypes, e.g. alagamentos)
 
 - Serve with `python -m http.server 8765`; open `/tests/a11y.html`. The title becomes `OK: 0 violações` when axe passes.
 - A `keydown` handler that calls `rerender()` (moving focus) MUST call `e.preventDefault()`, or Enter's default activates the newly focused Back button.

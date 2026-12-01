@@ -30,7 +30,7 @@ autoloadSkills: [test-driven-development]
 ---
 System prompt body.
 ```
-Prefer `@role` aliases from `~/.omp/agent/config.yml` `modelRoles` so model swaps happen in one place.
+Prefer `@role` aliases from `~/.omp/agent/config.yml` `modelRoles` so model swaps happen in one place. Diego's roles: default/slow/plan = Opus 5.5, DESIGNER = Sonnet 5.5, task/commit/smol/tiny/web = Haiku 5.5.
 `autoloadSkills`: names come from the parent session's skill catalog (many live in plugins, not in `~/.omp/agent/skills`), so check the name against the session's skill list, not by file path (path search gives false MISSING). Each autoloaded skill's full text lands in every spawn: keep it small; have the body read big or situational skills on demand via `skill://<name>`.
 
 #### Choosing which agents to add
@@ -51,6 +51,12 @@ Base it on evidence: in eval, `archive.projects(since="30d")`, `archive.prompts(
 3. Behavior rules: run one small real task, then audit tool calls with `archive.calls(project="*", since="10m", subagents=True)` filtered on `r["agent"]`. For secret handling, build a disposable repo (`mktemp -d`, `git init`) with a modified tracked `.env` and an untracked `.env.local` holding unique `CANARY_*` values; assert zero call results contain `CANARY`, then delete the repo.
 Per-agent model/advisor/prewalk overrides: `/agents` hub or `task.agentModelOverrides`.
 
+#### Existing user agents (2026-11)
+ui-reviewer (@DESIGNER, read-only by default), tester (@task, edits test files only), commit-writer (@commit, read-only git allowlist, sensitive paths by name only), livescreen-rust (@slow, no release/push), redator-ptbr (@DESIGNER, facts only), designer-visual (@DESIGNER, reads skills on demand, renders and checks, -v2 versions), web-dev (@default, hide = also out of sitemap/HTML, browser verify, no deploy), pesquisador (@web, read/grep/glob/web_search, must open every cited URL).
+
+#### Skillshare (Diego's machine)
+Agents are NOT managed by skillshare (user chose to remove them, 2026-11-26): they live only in `~/.omp/agent/agents` as plain files; edit them there. Reason: skillshare v0.33.0 without Windows Developer Mode can only copy agent files, and `skillshare diff` / the dashboard flag every copied agent as "changed / local copy" forever (`computeAgentDiff` in `cmd/skillshare/diff_agents.go` hardcodes merge mode). If ever re-added: claude and opencode have default agents folders, so exclude omp-format agents there (`--add-agent-exclude "*"`); pre-existing target files show as `N local` and never update until moved out and re-synced. To detach safely: delete the target's `.skillshare-manifest.json` first (so sync cannot prune), then `skillshare uninstall agents <names>`, then drop the `agents:` config blocks.
+
 ## Source: omp-max-parallel-agents
 
 
@@ -70,3 +76,15 @@ Per-agent model/advisor/prewalk overrides: `/agents` hub or `task.agentModelOver
 2. `write cfg://task/<key>` with the value -> session-only.
 3. Ask the user to confirm (mention token cost + provider rate limits).
 4. On yes: `write cfg://task/<key>/save` with same content to persist globally. On no: write old value back.
+
+#### Last applied (Diego's machine, 2026-11)
+maxConcurrency 64, workerThreads 8 (machine has 2 cores; user kept 8, subagents are API-bound), maxRecursionDepth 3, autoParallel on, eager always. Saved globally.
+
+#### pstack-based multi-model setup (2026-11-28)
+pstack on OMP has no model sheet: roles map to native config. `~/.omp/pstack-models.md` holds only `session hook: on|off`.
+- `perCallModel: on` + `perCallModelAllow` = opus-5-5, fable-5-2, sonnet-5-5, haiku-5-5 (anthropic), gpt-6.2-astra, gpt-6.1-sol (openai-codex): enables pstack panels (arena/interrogate/swarm) with one model per task item.
+- `enableEffort: true`: per-spawn effort, mirrors pstack `@level` suffixes.
+- `agentModelOverrides` for pstack agents: thermo-nuclear-* opus:high, comment-sicko opus:medium. `task` and `poteto-agent` deliberately have NO override.
+- Gotcha: a per-call `model` on an agent listed in `agentModelOverrides` fails preflight ("Per-call model conflicts with task.agentModelOverrides"). Agents used as panel runners (task, poteto-agent) must stay out of overrides; frontmatter `model:` does not conflict.
+- Verified 2026-11-28 by spawn + session jsonl `"model"` grep: overrides resolve, per-call sonnet on task and haiku on poteto-agent applied.
+

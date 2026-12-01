@@ -173,7 +173,7 @@ Fix:
 3. Env var fallback: `OPENROUTER_API_KEY` / `JEV_API_KEY`, or the provider's own variable. Verify with one turn: the decision must come from the remote model, not the local fallback.
 4. Restart the process. The key cache (5 min) and auth breaker (30 s → 5 min) are PROCESS-LOCAL, so an open session can keep failing after a rotation and look like the rotation was ignored.
 
-Client-side: `ctx.modelRegistry.getApiKeyForProvider(provider, sessionId, {forceRefresh})` is the only accessor. There is no list API, so a client can only try the handed key plus its own env candidates. A rotation probe (an unseen key lifts the breaker) and a "last good candidate first" preference exist in the router plugin for this reason.
+Client-side: `ctx.modelRegistry.getApiKeyForProvider(provider, sessionId, {forceRefresh})` is the only accessor. There is no list API, so a client can only try the handed key plus its own env candidates. A rotation probe (an unseen key lifts the breaker) and a "last good candidate first" preference exist in `omp-jev-router` for this reason.
 
 Do not misread (worked example, OpenRouter/Jev, 2026-09-25): five `openrouter` rows, four `401 User not found`, the newest 200. The user concluded the Jev model id was wrong. It was not: `~typesafe/jev-latest`, `typesafe/jev-1.13` and `typesafe/jev-1.13-20260917` all answered 200 and resolved to `typesafe/jev-1.13-20260917`. The alpha Jev model is absent from the public `/api/v1/models` catalog, so "0 hits in the list" is not evidence. Query the docs or POST a minimal body. A weak `confidence` (0.2–0.6) on a real answer means "abstain", not "broken". Separate transport/auth failures (HTTP status) from calibration (probabilities) before touching config.
 

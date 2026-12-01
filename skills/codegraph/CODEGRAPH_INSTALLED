@@ -1,3 +1,0 @@
-Installed by codegraph install for Oh My Pi.
-skillSha256=67fa0f3918e570d7d973bf18e3dccab04125275b2243729aefc8cf1dde0cca4d
-Run codegraph install --target omp --yes --force to refresh bundled skill files.

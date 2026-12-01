@@ -3,7 +3,6 @@
     "craft-anything": {
       "args": [
         "mcp",
-        "--all-tools",
         "--deep"
       ],
       "command": "<CRAFT_ANYTHING_CLI_PATH>",

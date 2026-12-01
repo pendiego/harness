@@ -5,7 +5,7 @@ description: "Use for git sync and [gone] branch pruning, GH007 private-email pu
 
 # Git history and repo operations
 
-Guard-blocked pushes, merges to main and branch deletions under omp: follow the guard's instructions. Commands below are generic; run them outside omp's guard only with the user's approval.
+Guard-blocked pushes, merges to main and branch deletions under omp: see `omp-git-release-and-landing`. Commands below are generic; run them outside omp's guard only with the user's approval.
 
 ## 1. Sync local repo and prune gone branches
 ```bash
@@ -73,7 +73,7 @@ Follow-ups that usually apply:
 - Commit hook may enforce subject ≤ 72 chars.
 
 ## 5. Shrink a bloated repo (rewrite history, keep only HEAD's paths)
-Example: a 105 MB repo → 5.5 MiB pack, tree identical.
+Worked on pendiego/portfolio: 105 MB → 5.5 MiB pack, tree identical.
 1. Land pending normal changes first. Fix GH007 (section 2) if the push fails.
 2. `gh pr merge N --squash --delete-branch` also checks out main and fast-forwards locally; the local feature branch may not exist afterwards.
 3. Record `git rev-parse origin/main` and `HEAD^{tree}`. Backup: `git bundle create "$TMPDIR/x.bundle" --all` then `git bundle verify`.

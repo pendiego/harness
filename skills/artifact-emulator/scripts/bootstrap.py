@@ -30,7 +30,7 @@ API_HOST_RE = re.compile(r"api(-[a-z0-9-]+)?\.anthropic\.com")
 # The certificate bundle curl trusts and the program is given, whatever the environment says.
 CA_BUNDLE = "/etc/ssl/certs/ca-certificates.crt"
 PROXY_VARS = ("http_proxy", "https_proxy", "all_proxy", "no_proxy")
-DEFAULT_TOKEN_FILE = os.path.expanduser("~/.claude/remote/.session_ingress_token")
+DEFAULT_TOKEN_FILE = "/home/claude/.claude/remote/.session_ingress_token"
 # Without a token file nothing is downloaded. One tool of the artifact service saves its answers about this user in this session
 # (saved_answers.py), or the run stops. Another saves the emulator's own files as one zip, which is unpacked only once the
 # service, asked at SET_PREFIX with no credential, has said that it made it and still holds it (emulator_set.py).

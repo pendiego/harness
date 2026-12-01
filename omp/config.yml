@@ -14,11 +14,11 @@ display:
   shimmer: classic
   pinnedAgents: collapsed
   smoothStreaming: true
-  hideToolActivity: false
   showTokenUsage: true
   showTurnTime: false
   collapseCompacted: true
   subagentLivePreview: true
+  toolActivity: detailed
 terminal:
   showImages: true
   showProgress: false
@@ -30,7 +30,7 @@ tui:
   hyperlinks: auto
   resizeScrollback: rebuild
 modelRoles:
-  default: anthropic/claude-opus-5-5:medium
+  default: anthropic/claude-sonnet-5-5:medium
   smol: anthropic/claude-haiku-5-5
   task: anthropic/claude-haiku-5-5:high
   slow: anthropic/claude-opus-5-5:high
@@ -82,7 +82,6 @@ retry:
   fallbackChains:
     default:
       - anthropic/claude-haiku-5-5:medium
-      - anthropic/claude-sonnet-5-5:medium
       - openai-codex/gpt-6-luna:medium
     task:
       - anthropic/claude-haiku-5-5:high
@@ -134,6 +133,7 @@ goal:
   statusInFooter: true
 title:
   refreshOnReplan: true
+  generator: tiny
 task:
   enabled: true
   batch: true
@@ -145,7 +145,7 @@ task:
   agentIdleTtlMs: 420000
   softRequestBudget: 200
   softRequestBudgetNotice: true
-  eager: always
+  eager: default
   enableLsp: false
   isolation:
     enabled: false
@@ -249,6 +249,7 @@ treeFilterMode: default
 composer:
   recallClearedDrafts: true
   shape: box
+  predictions: false
 spelling:
   typoDetection: true
   autocomplete: auto
@@ -391,7 +392,7 @@ memory:
   backend: "off"
 autolearn:
   enabled: true
-  autoContinue: true
+  autoContinue: false
 commit:
   mapReduceEnabled: true
   mapReduceThreshold: 5000
@@ -424,3 +425,11 @@ recap:
   enabled: true
   idleSeconds: 240
 setupVersion: 3
+prewalk:
+  auto: escalate
+  from: "@plan"
+  autoTarget: "@initial"
+enabledModels:
+  - anthropic/*
+  - openai-codex/*
+  - opencode/*

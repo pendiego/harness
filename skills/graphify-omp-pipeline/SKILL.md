@@ -79,6 +79,6 @@ Expected on most repos:
 - `GRAPH_REPORT.md` "Suggested Questions" can still show `Community N` names after labelling (0.9.x). Mention it.
 - Slice each report section by heading index. The last section ends at end-of-file: use `t[i:].rstrip()`. `t.index('\n', i)` for the terminator yields an empty section.
 - Report token cost as 0-recorded when subagent usage is not surfaced; do not invent a number.
-- Typical full run (22 chunks): ~918 nodes, ~1838 edges, 48 communities, ~322 dangling edges from AST imports/calls. Report them; do not abort.
+- Typical full run (Tidemark, 22 chunks): ~918 nodes, ~1838 edges, 48 communities, ~322 dangling edges from AST imports/calls. Report them; do not abort.
 - Report whether `graphify-out/` is gitignored: `git check-ignore -v graphify-out`.
 - `.kts` Gradle files produce no symbols (isolated nodes): expected.

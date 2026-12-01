@@ -99,7 +99,7 @@ Use when a rendered launch or demo video (screen captures, text-heavy cards) is 
 2. CRF sweep in a dir inside the repo workspace (outputs written to a different `/tmp` are easy to lose):
    `ffmpeg -i in.mp4 -c:v libx264 -preset veryslow -crf {26,30,33} -tune stillimage -pix_fmt yuv420p -r 30 -c:a aac -b:a 96k -movflags +faststart out_crf.mp4`
    Observed (45 s, 1080p30, static UI cards): 14.7 MB render → CRF 26 3.0 MB, CRF 30 2.2 MB, CRF 33 1.8 MB.
-3. Compare full-resolution crops (not downscaled sheets) of the smallest text at 2–3 timestamps (modal lists, chat lines, end-card wordmark). Pick the smallest CRF with no visible text damage. CRF 30 was indistinguishable for a screen recording.
+3. Compare full-resolution crops (not downscaled sheets) of the smallest text at 2–3 timestamps (modal lists, chat lines, end-card wordmark). Pick the smallest CRF with no visible text damage. CRF 30 was indistinguishable for LiveScreen.
 4. Verify with ffprobe (resolution, fps, duration unchanged). Delete the temp dir, then amend and commit.
 5. GitHub READMEs cannot play a repo MP4 inline. Link a poster image (a `.webp` frame) to the GitHub Pages URL of the MP4. That URL only resolves after the Pages workflow publishes from its branch (often `main`).
 

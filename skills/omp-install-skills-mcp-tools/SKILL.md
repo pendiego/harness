@@ -1,6 +1,13 @@
 ---
 name: omp-install-skills-mcp-tools
 description: "Use to install omp MCP servers (mcp.json, Crawl4AI, Blender addon), GitHub Claude skill repos, HyperFrames or graphify skills, Android CLI, or a Herdr layout from a GitHub tree URL."
+x-omp-provenance:
+  generator: manage_skill
+  updated: 2026-11-29T23:35:15.184Z
+  sessions:
+    - 01a229a7-c25c-713c-a1a7-5655a6d5d95e
+  projects:
+    - /tmp
 ---
 
 # Install omp skills, MCP servers and tools
@@ -37,9 +44,9 @@ omp loads MCP servers only at startup. Restart omp after every mcp.json change. 
   1. `git clone --depth 1 https://github.com/unclecode/crawl4ai ~/c4ai-server/repo`
   2. `uv venv --python 3.12 ~/c4ai-server/venv`; `uv pip install --python <venv python> crawl4ai -r repo/deploy/docker/requirements.txt` (Linux venv python: `venv/bin/python`).
   3. Generate a random token, store it in `~/c4ai-server/token.txt`, and export `CRAWL4AI_API_TOKEN`.
-  4. From `repo/deploy/docker`: `python -m uvicorn server:app --host 127.0.0.1 --port <CRAWL4AI_PORT>`, with `PYTHONUTF8=1` (REQUIRED: config.yml is otherwise read as cp1252 and crashes) and `CRAWL4AI_NO_CLOUD_NOTICE=1`. Run it detached (`nohup ... > log 2>&1 &`), logging to a file.
+  4. From `repo/deploy/docker`: `python -m uvicorn server:app --host 127.0.0.1 --port 11235`, with `PYTHONUTF8=1` (REQUIRED: config.yml is otherwise read as cp1252 and crashes) and `CRAWL4AI_NO_CLOUD_NOTICE=1`. Run it detached (`nohup ... > log 2>&1 &`), logging to a file.
   5. Redis absent = only a warning in the log.
-  6. mcp.json: `{"type":"sse","url":"http://127.0.0.1:<CRAWL4AI_PORT>/mcp/sse","headers":{"Authorization":"Bearer <token>"}}`
+  6. mcp.json: `{"type":"sse","url":"http://127.0.0.1:11235/mcp/sse","headers":{"Authorization":"Bearer <token>"}}`
   7. Verify with `mcp.client.sse.sse_client` + `ClientSession` from the venv: `list_tools` gives md, html, screenshot, pdf, execute_js, crawl, ask. Call `md` with `{"url": ..., "f": "fit"}`.
   8. The server does not autostart on boot. Offer a login service (systemd user unit on Linux) if asked.
 - Verify upstream before telling the user a feature needs Docker or a cloud key.
@@ -124,12 +131,13 @@ graphify has no `--platform omp`: use the `pi` platform and copy the result.
 ## Source: herdr-install-layout-from-github
 
 
+0. Precondition: `command -v herdr-app` must succeed. Layouts/mods are a Herdr DESKTOP app (`herdr-app`) feature, home `~/.config/herdr-app`. The terminal `herdr` CLI (e.g. 0.9.5 in `~/.local/bin` on the Linux VPS, headless, no DISPLAY) has no layouts or mods. If only `herdr` exists and `~/.config/herdr-app/` is absent, do NOT install (files would load nowhere; installer may also touch Claude Code settings): report and ask which machine has the desktop app.
 1. Read ~/.config/herdr-app/AGENTS.md (first 300 lines cover layouts) and the package README/RECIPE.md (raw.githubusercontent.com URL).
 2. Check `ls ~/.config/herdr-app/layouts ~/.config/herdr-app/mods` for name clashes; never overwrite an existing same-name mod/layout (rename or update instead).
 3. Fetch with sparse clone (cwd resets between bash calls, so use absolute paths like $TEMP/clone, and cd inside every command):
    `git clone -q --depth 1 --filter=blob:none --sparse <repo> <dir> && cd <dir> && git sparse-checkout set <subpath>`
 4. Skim mod JS for hardcoded URLs (`grep -ohE "https?://..."`) before copying.
-5. Copy `mods/<name>/` to ~/.config/herdr-app/mods/ and `layouts/<name>.json` + preview png to ~/.config/herdr-app/layouts/.
+5. Copy `mods/<name>/` to ~/.config/herdr-app/mods/ and `layouts/<name>.json` + preview png to ~/.config/herdr-app/layouts/. If the package ships its own `install.sh`/`install.ps1` (e.g. herunan/herdr-over9k: `sh install.sh [--home DIR] [--no-claude] [--yes]`, merges keys.json, may edit Claude Code settings), prefer it; pass `--no-claude` unless the user wants Claude hooks.
 6. Verify: `herdr-app check ~/.config/herdr-app/mods/<name>`; `herdr-app do layout.switch '{"name":"<layout>"}'` (returns ok even if layout is missing, so confirm the file exists); then `herdr-app shot $TEMP/x.png` and view it: check prints pass even when the panel shows runtime errors (e.g. missing CLI the mod shells out to, like `skillshare`). Windows `ls` can't glob `*.error`; use `ls dir | grep error`.
 7. Delete the temp clone and screenshot.
 
@@ -137,4 +145,3 @@ Gotchas:
 - The `read` tool may 404 on a GitHub repo root that is public; confirm with `git ls-remote <url>` before concluding it's private.
 - A repo URL without a /tree/ path (e.g. a skills library) may not be a Herdr package: list its files for layouts/ or mods/ before installing, and ask the user if none.
 - Mods like skillshare need their CLI installed on the machine; report that after the visual check.
-

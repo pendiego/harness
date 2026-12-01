@@ -26,7 +26,7 @@ Use when a HyperFrames (or any) video must show a real website being used (hover
 
 ## Vertical (9:16) recomposition of a desktop capture
 - `npx hyperframes check` safe zones at 1080x1920 (intersection of TikTok/Reels/Shorts): text inside x 120–888 and y 288–1248, and x ≤ 780 below y 840.
-- The user prefers the end card truly centered in the frame (x 540, vertical middle) over strict TikTok right-rail compliance; accept that TikTok-only warning and note it in REVIEW.md. Measure centering on the render (raw gray row of the pill, min/max bright x).
+- Diego prefers the end card truly centered in the frame (x 540, vertical middle) over strict TikTok right-rail compliance; accept that TikTok-only warning and note it in REVIEW.md. Measure centering on the render (raw gray row of the pill, min/max bright x).
 - Clip the browser window to a band below the titles (e.g. y 600–1330, short mask fades) so punch-ins never put page content behind the text.
 - Before/after: old screenshot over the live video, `clip-path: inset(0 Rpx 0 0)` driven by a divider line + knob, 0.6 s sweep.
-- Share renders to the user's PC over Tailscale: symlink files into /tmp/share and `python3 -m http.server 8090 --bind <tailscale-ip>` as a named service.
+- Share renders to Diego's PC over Tailscale: symlink files into /tmp/share and `python3 -m http.server 8090 --bind <tailscale-ip>` as a named service.

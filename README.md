@@ -25,7 +25,7 @@ A IA vai detectar o ambiente, perguntar o que você quer (instalar tudo, escolhe
 ## O que tem
 
 - `omp/`: `config.yml`, `models.yml`, `mcp.json`, `agents/` (7 subagentes), `extensions/` (3), `themes/` (1).
-- `skills/`: 137 skills, organizadas por categoria no `catalog.md` e no `manifest.json`. O manifest também registra a origem e as licenças de terceiros.
+- `skills/`: 75 skills, organizadas por categoria no `catalog.md` e no `manifest.json`. O manifest também registra a origem e as licenças de terceiros.
 - `SETUP.md`: instruções para a IA.
 - `catalog.md`: lista de tudo com uma linha de descrição e a categoria, para escolher o que instalar.
 
