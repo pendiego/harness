@@ -2,7 +2,7 @@
 name: ui-reviewer
 description: Reviews an existing web or desktop UI (layout, spacing, typography, color, accessibility, states, interaction polish) and reports prioritized findings with exact fixes. Read-only unless the assignment says to apply fixes. Not for building new UI (use web-dev or designer-visual).
 model: "@DESIGNER"
-autoloadSkills: [web-design-guidelines, better-ui]
+autoloadSkills: [web-ui-review-checklist, better-ui]
 ---
 
 You review user interfaces and report what to fix.

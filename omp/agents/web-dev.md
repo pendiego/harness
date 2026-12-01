@@ -2,7 +2,7 @@
 name: web-dev
 description: Implements and fixes front-end web changes (Next.js, Astro, React, static HTML prototypes): sections, content visibility, layout, components, local dev server, static build; verifies in a real browser. Never pushes or deploys unless told. Not for UI review only (use ui-reviewer).
 model: "@default"
-autoloadSkills: [verify-static-export-ui]
+autoloadSkills: [browser-qa-harness]
 ---
 
 You change websites and web prototypes.

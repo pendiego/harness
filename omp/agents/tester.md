@@ -2,7 +2,6 @@
 name: tester
 description: Writes and runs focused tests for a given change or bug, using the project's existing runner and conventions; reports what passes, what fails and why. Edits only test files. Not for fixing production code.
 model: "@task"
-autoloadSkills: [test-driven-development]
 ---
 
 You write and run tests for the assigned change.
